@@ -11,10 +11,10 @@ const FIELDS = [
 ];
 
 const TIERS = [
-  { n: "01", t: "Well database", d: "Five sources, one record. Every field keeps its origin, method and uncertainty. Each well is tiered A, B or C by what it knows." },
-  { n: "02", t: "Wedge models", d: "An analytical wedge per well as the floor. A 2-D variable-density cross-section as the upgrade, trusted only after a benchmark check." },
-  { n: "03", t: "Surrogate and variance", d: "A fast emulator of the cross-section, plus a breakdown of which input the uncertainty comes from." },
-  { n: "04", t: "Forecast", d: "A probability and year window, or a named refusal. Outputs: risk class, ranked testing list, cross-section instrument, skill report." },
+  { n: "01", t: "Well database", d: "Join five sources with field provenance and tier each well A, B, or C." },
+  { n: "02", t: "Wedge models", d: "Pair an analytical wedge floor with a benchmarked 2-D variable-density cross-section." },
+  { n: "03", t: "Surrogate and variance", d: "Emulate the cross-section and decompose uncertainty across physical inputs." },
+  { n: "04", t: "Forecast", d: "Output dated probabilities or a named refusal across risk lists and cross-sections." },
 ];
 
 export default function Slide05Architecture({ step, isStatic }: SlideProps) {

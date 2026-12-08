@@ -10,15 +10,17 @@ function Waffle({ isStatic }: { isStatic: boolean }) {
   // the 12 compliant wells are spread so they read as "scattered", not a block
   const okSet = new Set([5, 31, 58, 77, 103, 129, 150, 176, 198, 221, 243, 262]);
   return (
-    <svg viewBox="0 0 560 350" width="100%" role="img" aria-label="267 wells, 12 met the drinking-water standard">
+    <svg viewBox="0 0 560 356" width="100%" role="img" aria-label="267 wells, 12 met the drinking-water standard">
+      <rect x="2" y="2" width="556" height="352" rx="12" fill="var(--canvas)" stroke="var(--hairline-soft)" strokeWidth="1" />
       {dots.map((i) => {
-        const x = 14 + (i % COLS) * 27.2;
-        const y = 14 + Math.floor(i / COLS) * 24.4;
+        const x = 22 + (i % COLS) * 27.1;
+        const y = 20 + Math.floor(i / COLS) * 24.4;
         const ok = okSet.has(i);
         // grey wells cascade in row by row, then the 12 compliant ones pop last
         return (
           <PopG key={i} isStatic={isStatic} delay={ok ? 1.25 + (i / TOTAL) * 0.5 : 0.15 + (i / TOTAL) * 0.9}>
-            <circle cx={x} cy={y} r={ok ? 8 : 6.2} fill={ok ? "var(--accent)" : "var(--ink-muted)"} opacity={ok ? 1 : 0.32} />
+            {ok && <circle cx={x} cy={y} r="11" fill="var(--accent)" opacity="0.14" />}
+            <circle cx={x} cy={y} r={ok ? 7.5 : 5.2} fill={ok ? "var(--accent)" : "var(--ink-muted)"} opacity={ok ? 1 : 0.18} />
           </PopG>
         );
       })}
@@ -31,7 +33,7 @@ export default function Slide02Background({ step, isStatic }: SlideProps) {
   return (
     <SlideFrame meta={meta} title="Iloilo cannot say which coastal well turns salty next">
       <div style={{ position: "absolute", left: 0, top: 70, width: 790 }} className="hero">
-        <div style={{ padding: "32px 36px 30px" }}>
+        <div style={{ padding: "30px 34px 28px" }}>
           <Waffle isStatic={isStatic} />
           <div style={{ display: "flex", alignItems: "baseline", gap: 18, marginTop: 22 }}>
             <span className="tabular" style={{ fontSize: 84, fontWeight: 500, letterSpacing: "-0.04em", color: "var(--accent)", lineHeight: 1 }}><CountUp to={12} isStatic={isStatic} delay={1.2} duration={0.8} /> / <CountUp to={267} isStatic={isStatic} delay={0.15} duration={1.0} /></span>

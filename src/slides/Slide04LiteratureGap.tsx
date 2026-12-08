@@ -6,10 +6,10 @@ import { Reveal } from "../components/MotionPrimitives";
 type Row = { work: string; ref: string; marks: [boolean, boolean, boolean, boolean]; limit: string };
 
 const PRIOR: Row[] = [
-  { work: "Insigne and Kim, Manila Bay", ref: "[20]", marks: [false, false, true, false], limit: "3-D model that shows where the salt is now" },
-  { work: "Scholze et al., Cebu", ref: "[21]", marks: [false, false, true, false], limit: "2-D model that maps how far the chloride line has moved" },
-  { work: "Condor et al., GALDIT index, Cebu", ref: "[22]", marks: [false, false, true, false], limit: "A vulnerability score, not a forecast" },
-  { work: "Person et al., Nantucket (abroad)", ref: "[41]", marks: [true, false, false, false], limit: "Names the year a well screen is invaded, but not in the Philippines" },
+  { work: "Insigne and Kim, Manila Bay", ref: "[20]", marks: [false, false, true, false], limit: "Maps present salinity; no future well dates" },
+  { work: "Scholze et al., Cebu", ref: "[21]", marks: [false, false, true, false], limit: "Tracks chloride front; omits per-well exceedance" },
+  { work: "Condor et al., GALDIT index, Cebu", ref: "[22]", marks: [false, false, true, false], limit: "Vulnerability index only, not a forecast" },
+  { work: "Person et al., Nantucket (abroad)", ref: "[41]", marks: [true, false, false, false], limit: "Dates screen invasion, outside the Philippines" },
 ];
 
 const HEAD = ["Dated per-well forecast", "Subsidence included", "Philippine setting", "Graded on later lab data"];
@@ -56,7 +56,7 @@ export default function Slide04LiteratureGap({ step, isStatic }: SlideProps) {
       <Reveal show={step >= 2} isStatic={isStatic} style={{ position: "absolute", left: 0, top: 560, width: 1500 }}>
         <div className="rule-left rule-accent">
           <p style={{ fontSize: 23, lineHeight: 1.5, margin: 0, color: "var(--ink)" }}>
-            Our contribution has three parts: the dated per-well probability as the headline output, the subsidence term as an experiment that may come back null, and a validation design that grades the frozen forecast on later lab results.
+            We deliver dated per-well probabilities, test land subsidence as an explicit hypothesis, and grade the frozen forecast on later lab data.
           </p>
         </div>
       </Reveal>

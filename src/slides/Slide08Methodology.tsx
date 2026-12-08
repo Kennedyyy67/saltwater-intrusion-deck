@@ -19,7 +19,7 @@ function GridAVisual({ on, isStatic }: VP) {
   return (
     <svg viewBox="0 0 280 150" width="100%" role="img" aria-label="True interface compared with three method estimates">
       <line x1="10" y1="14" x2="260" y2="14" stroke="var(--ink-muted)" strokeDasharray="2 5" />
-      <DrawPath d={wedge(0)} show={on} isStatic={isStatic} stroke="var(--ink)" strokeWidth={2.4} delay={0.1} />
+      <DrawPath d={wedge(0)} show={on} isStatic={isStatic} stroke="var(--ink-secondary)" strokeWidth={2.2} delay={0.1} />
       {/* method estimates fade in after the truth line (dashed lines can't use draw-on) */}
       {[{ r: -5, c: "var(--accent)", d: "5 4" }, { r: 4, c: "var(--accent-2)", d: "5 4" }, { r: -9, c: "var(--ink-muted)", d: "2 4" }].map((m, i) => (
         <path key={m.r} d={wedge(m.r)} fill="none" stroke={m.c} strokeWidth="1.6" strokeDasharray={m.d}
@@ -34,12 +34,18 @@ const INPUTS = ["Head", "Land motion", "Screen depth", "Conductivity", "Recharge
 function GridBVisual() {
   return (
     <svg viewBox="0 0 280 150" width="100%" role="img" aria-label="Five inputs with empty variance-share tracks">
-      {INPUTS.map((n, i) => (
-        <g key={n}>
-          <text x="0" y={22 + i * 26} fontSize="15" fill="var(--ink-secondary)" fontFamily="var(--font-body)">{n}</text>
-          <rect x="118" y={9 + i * 26} width="156" height="16" rx="3" fill="none" stroke="var(--hairline)" strokeWidth="1.5" strokeDasharray="4 3" />
-        </g>
-      ))}
+      {INPUTS.map((n, i) => {
+        const y = 9 + i * 26;
+        return (
+          <g key={n}>
+            <text x="0" y={22 + i * 26} fontSize="15" fill="var(--ink-secondary)" fontFamily="var(--font-body)">{n}</text>
+            <rect x="118" y={y} width="156" height="16" rx="4" fill="var(--surface)" stroke="var(--hairline)" strokeWidth="1.1" />
+            {[0.25, 0.5, 0.75].map((f) => (
+              <line key={f} x1={118 + 156 * f} x2={118 + 156 * f} y1={y + 3} y2={y + 13} stroke="var(--hairline-soft)" strokeWidth="1" />
+            ))}
+          </g>
+        );
+      })}
       <text x="0" y="148" fontSize="13" fill="var(--ink-muted)" fontFamily="var(--font-body)">Shares are filled in only after Grid B runs</text>
     </svg>
   );
@@ -49,8 +55,8 @@ function GridCVisual({ on, isStatic }: VP) {
   const heldOut = new Set([1, 4, 6]);
   return (
     <svg viewBox="0 0 280 150" width="100%" role="img" aria-label="Timeline from 2010 calibration to a frozen model graded on 2026 lab results, with barangays held out">
-      <DrawPath d="M14,40 L266,40" show={on} isStatic={isStatic} stroke="var(--ink)" strokeWidth={1.6} delay={0.1} />
-      <circle cx="14" cy="40" r="6" fill="var(--ink)" /><circle cx="266" cy="40" r="6" fill="var(--accent)" />
+      <DrawPath d="M14,40 L266,40" show={on} isStatic={isStatic} stroke="var(--ink-secondary)" strokeWidth={1.6} delay={0.1} />
+      <circle cx="14" cy="40" r="6" fill="var(--ink-secondary)" /><circle cx="266" cy="40" r="6" fill="var(--accent)" />
       <rect x="112" y="26" width="3" height="28" fill="var(--accent)" />
       <text x="0" y="22" fontSize="15" fontWeight="600" fill="var(--ink)" fontFamily="var(--font-mono)">2010</text>
       <text x="236" y="22" fontSize="15" fontWeight="600" fill="var(--accent)" fontFamily="var(--font-mono)">2026</text>
